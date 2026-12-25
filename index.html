@@ -1,0 +1,235 @@
+
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>NightGold AI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#080b10;color:#eee;font-family:Arial,sans-serif;padding:20px}
+
+header{display:flex;justify-content:space-between;align-items:center}
+
+h1{color:#d9ad50;font-size:25px}
+
+.status{color:#d9ad50;font-size:12px}
+
+.card{background:#111720;border:1px solid #29313c;border-radius:14px;padding:17px;margin-top:17px}
+
+.price{font-size:32px;font-weight:bold;margin:10px 0}
+
+.muted{color:#8994a3;font-size:13px}
+
+.gold{color:#d9ad50}
+
+button{background:#d9ad50;color:#101010;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;font-size:15px}
+
+button.stop{background:#343d49;color:white}
+
+canvas{width:100%;height:190px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.value{font-size:21px;margin-top:8px}
+
+#result{line-height:1.6;color:#c5ccd5}
+
+footer{text-align:center;color:#687382;font-size:12px;margin:25px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <h1>NightGold AI</h1>
+
+ <span class="status">● DEMO MODUS</span>
+
+</header>
+
+<div class="card">
+
+ <div class="muted">GOLD / XAUUSD</div>
+
+ <div class="price">2.650,00 $</div>
+
+ <div class="gold">Beispielwert – keine Live-Daten</div>
+
+</div>
+
+<div class="card">
+
+ <b>Gold Preisentwicklung</b>
+
+ <canvas id="chart"></canvas>
+
+ <div class="muted">Synthetische Beispieldaten</div>
+
+</div>
+
+<div class="grid">
+
+ <div class="card">
+
+  <div class="muted">RSI</div>
+
+  <div class="value">52,4</div>
+
+  <div class="muted">Demo-Wert</div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="muted">MACD</div>
+
+  <div class="value">+1,24</div>
+
+  <div class="muted">Demo-Wert</div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="muted">EMA 50</div>
+
+  <div class="value">2.645</div>
+
+  <div class="muted">Demo-Wert</div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="muted">EMA 200</div>
+
+  <div class="value">2.630</div>
+
+  <div class="muted">Demo-Wert</div>
+
+ </div>
+
+</div>
+
+<div class="card">
+
+ <h3>KI-Analyse</h3>
+
+ <p id="result">Die Lernanalyse ist aktuell gestoppt.</p>
+
+ <button id="toggle" onclick="toggleAI()">Analyse starten</button>
+
+</div>
+
+<div class="card">
+
+ <h3>Indikatoren verstehen</h3>
+
+ <p><b class="gold">RSI:</b> Misst die Stärke einer Kursbewegung.</p>
+
+ <p><b class="gold">MACD:</b> Vergleicht gleitende Durchschnitte.</p>
+
+ <p><b class="gold">EMA:</b> Gewichteter Durchschnitt vergangener Kurse.</p>
+
+</div>
+
+<footer>NightGold AI · Lern- und Simulationsdashboard</footer>
+
+<script>
+
+let running=false;
+
+function toggleAI(){
+
+ running=!running;
+
+ const button=document.getElementById("toggle");
+
+ const result=document.getElementById("result");
+
+ if(running){
+
+  button.textContent="Analyse stoppen";
+
+  button.className="stop";
+
+  result.textContent="Demoanalyse läuft. Die angezeigten Werte sind Beispieldaten und keine aktuelle Marktanalyse.";
+
+ }else{
+
+  button.textContent="Analyse starten";
+
+  button.className="";
+
+  result.textContent="Die Lernanalyse ist aktuell gestoppt.";
+
+ }
+
+}
+
+const canvas=document.getElementById("chart");
+
+const ctx=canvas.getContext("2d");
+
+function draw(){
+
+ const w=canvas.width=canvas.clientWidth*2;
+
+ const h=canvas.height=380;
+
+ ctx.clearRect(0,0,w,h);
+
+ ctx.strokeStyle="#29313c";
+
+ ctx.lineWidth=1;
+
+ for(let i=1;i<5;i++){
+
+  ctx.beginPath();ctx.moveTo(0,i*h/5);
+
+  ctx.lineTo(w,i*h/5);ctx.stroke();
+
+ }
+
+ ctx.strokeStyle="#d9ad50";
+
+ ctx.lineWidth=4;
+
+ ctx.beginPath();
+
+ for(let i=0;i<60;i++){
+
+  const y=h/2+Math.sin(i*.25)*45+Math.sin(i*.7)*18;
+
+  const x=i*w/59;
+
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+
+ }
+
+ ctx.stroke();
+
+}
+
+draw();
+
+window.addEventListener("resize",draw);
+
+</script>
+
+</body>
+
+</html>
