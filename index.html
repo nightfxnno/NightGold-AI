@@ -16,35 +16,31 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#080b10;color:#eee;font-family:Arial,sans-serif;padding:20px}
+body{margin:0;padding:20px;background:#080b10;color:#eee;font-family:Arial,sans-serif}
 
 header{display:flex;justify-content:space-between;align-items:center}
 
-h1{color:#d9ad50;font-size:25px}
+h1{color:#d9ad50;font-size:26px}
 
-.status{color:#d9ad50;font-size:12px}
+.card{background:#121720;border:1px solid #29313c;border-radius:15px;padding:18px;margin:17px 0}
 
-.card{background:#111720;border:1px solid #29313c;border-radius:14px;padding:17px;margin-top:17px}
-
-.price{font-size:32px;font-weight:bold;margin:10px 0}
-
-.muted{color:#8994a3;font-size:13px}
+.muted{color:#929cab;font-size:14px}
 
 .gold{color:#d9ad50}
 
-button{background:#d9ad50;color:#101010;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;font-size:15px}
-
-button.stop{background:#343d49;color:white}
-
-canvas{width:100%;height:190px}
+.price{font-size:34px;font-weight:bold;margin:12px 0}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-.value{font-size:21px;margin-top:8px}
+.value{font-size:23px;margin-top:8px}
 
-#result{line-height:1.6;color:#c5ccd5}
+canvas{width:100%;height:210px}
 
-footer{text-align:center;color:#687382;font-size:12px;margin:25px}
+button{background:#d9ad50;color:#111;border:0;border-radius:9px;padding:14px 20px;font-weight:bold;font-size:16px}
+
+.stop{background:#394352;color:white}
+
+footer{text-align:center;color:#7e8998;font-size:12px;padding:20px}
 
 </style>
 
@@ -54,143 +50,197 @@ footer{text-align:center;color:#687382;font-size:12px;margin:25px}
 
 <header>
 
- <h1>NightGold AI</h1>
+<h1>NightGold AI</h1>
 
- <span class="status">● DEMO MODUS</span>
+<span class="gold">● SIMULATION</span>
 
 </header>
 
 <div class="card">
 
- <div class="muted">GOLD / XAUUSD</div>
+<div class="muted">GOLD / XAUUSD – SIMULIERTER KURS</div>
 
- <div class="price">2.650,00 $</div>
+<div class="price" id="price">2.650,00 $</div>
 
- <div class="gold">Beispielwert – keine Live-Daten</div>
+<div class="gold" id="change">Nur Beispieldaten</div>
 
 </div>
 
 <div class="card">
 
- <b>Gold Preisentwicklung</b>
+<h3>Kursverlauf</h3>
 
- <canvas id="chart"></canvas>
+<canvas id="chart"></canvas>
 
- <div class="muted">Synthetische Beispieldaten</div>
+<div class="muted">Künstlich erzeugte Kursreihe</div>
 
 </div>
 
 <div class="grid">
 
- <div class="card">
+<div class="card">
 
-  <div class="muted">RSI</div>
+<div class="muted">RSI (14)</div>
 
-  <div class="value">52,4</div>
-
-  <div class="muted">Demo-Wert</div>
-
- </div>
-
- <div class="card">
-
-  <div class="muted">MACD</div>
-
-  <div class="value">+1,24</div>
-
-  <div class="muted">Demo-Wert</div>
-
- </div>
-
- <div class="card">
-
-  <div class="muted">EMA 50</div>
-
-  <div class="value">2.645</div>
-
-  <div class="muted">Demo-Wert</div>
-
- </div>
-
- <div class="card">
-
-  <div class="muted">EMA 200</div>
-
-  <div class="value">2.630</div>
-
-  <div class="muted">Demo-Wert</div>
-
- </div>
+<div class="value" id="rsi">–</div>
 
 </div>
 
 <div class="card">
 
- <h3>KI-Analyse</h3>
+<div class="muted">MACD</div>
 
- <p id="result">Die Lernanalyse ist aktuell gestoppt.</p>
-
- <button id="toggle" onclick="toggleAI()">Analyse starten</button>
+<div class="value" id="macd">–</div>
 
 </div>
 
 <div class="card">
 
- <h3>Indikatoren verstehen</h3>
+<div class="muted">EMA 50</div>
 
- <p><b class="gold">RSI:</b> Misst die Stärke einer Kursbewegung.</p>
-
- <p><b class="gold">MACD:</b> Vergleicht gleitende Durchschnitte.</p>
-
- <p><b class="gold">EMA:</b> Gewichteter Durchschnitt vergangener Kurse.</p>
+<div class="value" id="ema50">–</div>
 
 </div>
 
-<footer>NightGold AI · Lern- und Simulationsdashboard</footer>
+<div class="card">
+
+<div class="muted">EMA 200</div>
+
+<div class="value" id="ema200">–</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Lernanalyse</h3>
+
+<p id="analysis">Die Simulation ist gestoppt.</p>
+
+<button id="toggle" onclick="toggleSimulation()">Simulation starten</button>
+
+<p class="muted">Aktualisierung alle 60 Sekunden während die Simulation läuft.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Was bedeuten die Werte?</h3>
+
+<p><b class="gold">RSI:</b> Misst die Stärke vergangener Kursbewegungen.</p>
+
+<p><b class="gold">MACD:</b> Zeigt den Abstand zweier exponentieller Durchschnitte.</p>
+
+<p><b class="gold">EMA:</b> Gewichteter Durchschnitt vergangener Werte.</p>
+
+</div>
+
+<footer>
+
+NightGold AI · Bildungs- und Simulationsprojekt · Keine Live-Marktdaten
+
+</footer>
 
 <script>
 
+let prices=[];
+
 let running=false;
 
-function toggleAI(){
+let timer=null;
 
- running=!running;
+const startPrice=2650;
 
- const button=document.getElementById("toggle");
+function seed(){
 
- const result=document.getElementById("result");
+ prices=[startPrice];
 
- if(running){
+ for(let i=1;i<220;i++){
 
-  button.textContent="Analyse stoppen";
-
-  button.className="stop";
-
-  result.textContent="Demoanalyse läuft. Die angezeigten Werte sind Beispieldaten und keine aktuelle Marktanalyse.";
-
- }else{
-
-  button.textContent="Analyse starten";
-
-  button.className="";
-
-  result.textContent="Die Lernanalyse ist aktuell gestoppt.";
+  prices.push(prices[i-1]+(Math.random()-.5)*5);
 
  }
 
 }
 
-const canvas=document.getElementById("chart");
+function ema(data,period){
 
-const ctx=canvas.getContext("2d");
+ const k=2/(period+1);
+
+ let result=data[0];
+
+ for(let i=1;i<data.length;i++){
+
+  result=data[i]*k+result*(1-k);
+
+ }
+
+ return result;
+
+}
+
+function rsi(data,period=14){
+
+ let gains=0,losses=0;
+
+ for(let i=data.length-period;i<data.length;i++){
+
+  const diff=data[i]-data[i-1];
+
+  if(diff>0)gains+=diff;
+
+  else losses-=diff;
+
+ }
+
+ if(losses===0)return 100;
+
+ const rs=(gains/period)/(losses/period);
+
+ return 100-(100/(1+rs));
+
+}
+
+function macd(data){
+
+ const short=ema(data,12);
+
+ const long=ema(data,26);
+
+ return short-long;
+
+}
+
+function format(n){
+
+ return n.toLocaleString("de-DE",{
+
+  minimumFractionDigits:2,
+
+  maximumFractionDigits:2
+
+ });
+
+}
 
 function draw(){
 
+ const canvas=document.getElementById("chart");
+
+ const ctx=canvas.getContext("2d");
+
  const w=canvas.width=canvas.clientWidth*2;
 
- const h=canvas.height=380;
+ const h=canvas.height=420;
 
  ctx.clearRect(0,0,w,h);
+
+ const data=prices.slice(-100);
+
+ const min=Math.min(...data)-2;
+
+ const max=Math.max(...data)+2;
 
  ctx.strokeStyle="#29313c";
 
@@ -198,9 +248,15 @@ function draw(){
 
  for(let i=1;i<5;i++){
 
-  ctx.beginPath();ctx.moveTo(0,i*h/5);
+  let y=i*h/5;
 
-  ctx.lineTo(w,i*h/5);ctx.stroke();
+  ctx.beginPath();
+
+  ctx.moveTo(0,y);
+
+  ctx.lineTo(w,y);
+
+  ctx.stroke();
 
  }
 
@@ -210,21 +266,99 @@ function draw(){
 
  ctx.beginPath();
 
- for(let i=0;i<60;i++){
+ data.forEach((v,i)=>{
 
-  const y=h/2+Math.sin(i*.25)*45+Math.sin(i*.7)*18;
+  const x=i*w/(data.length-1);
 
-  const x=i*w/59;
+  const y=h-(v-min)/(max-min)*h;
 
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  if(i===0)ctx.moveTo(x,y);
 
- }
+  else ctx.lineTo(x,y);
+
+ });
 
  ctx.stroke();
 
 }
 
-draw();
+function update(){
+
+ const last=prices[prices.length-1];
+
+ document.getElementById("price").textContent=format(last)+" $";
+
+ document.getElementById("change").textContent=
+
+  "Simulation – keine echten Marktdaten";
+
+ document.getElementById("rsi").textContent=format(rsi(prices));
+
+ document.getElementById("macd").textContent=format(macd(prices));
+
+ document.getElementById("ema50").textContent=format(ema(prices,50));
+
+ document.getElementById("ema200").textContent=format(ema(prices,200));
+
+ draw();
+
+}
+
+function addPoint(){
+
+ const last=prices[prices.length-1];
+
+ prices.push(last+(Math.random()-.5)*5);
+
+ if(prices.length>500)prices.shift();
+
+ update();
+
+ document.getElementById("analysis").textContent=
+
+  "Neue simulierte Daten berechnet. Beobachte, wie sich RSI, MACD und EMAs mit dem Kursverlauf verändern.";
+
+}
+
+function toggleSimulation(){
+
+ running=!running;
+
+ const button=document.getElementById("toggle");
+
+ if(running){
+
+  button.textContent="Simulation stoppen";
+
+  button.className="stop";
+
+  document.getElementById("analysis").textContent=
+
+   "Simulation läuft.";
+
+  addPoint();
+
+  timer=setInterval(addPoint,60000);
+
+ }else{
+
+  clearInterval(timer);
+
+  button.textContent="Simulation starten";
+
+  button.className="";
+
+  document.getElementById("analysis").textContent=
+
+   "Simulation gestoppt.";
+
+ }
+
+}
+
+seed();
+
+update();
 
 window.addEventListener("resize",draw);
 
